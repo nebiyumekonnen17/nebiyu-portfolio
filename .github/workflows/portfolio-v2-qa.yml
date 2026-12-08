@@ -16,6 +16,8 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - name: Reconcile existing dependency lockfile for review
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - run: npm ci
       - run: npm run check
       - run: node scripts/test-link-hub-themes.cjs
@@ -27,6 +29,11 @@ jobs:
           npm run start -- --hostname 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
           for i in {1..45}; do curl -fsS http://127.0.0.1:3000 >/dev/null && break; sleep 2; done
           node scripts/test-portfolio-v2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reconciled-package-lock
+          path: package-lock.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
