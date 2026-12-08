@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import type { Credential } from "@/types/content";
 import { cn } from "@/lib/utils";
@@ -38,6 +39,7 @@ export function CredentialCard({ credential, className }: { credential: Credenti
           </a>
         )}
       </div>
+      {credential.badgeImage && <div className="relative mb-4 h-24 w-24"><Image src={credential.badgeImage} alt={credential.name + " badge"} fill sizes="96px" className="object-contain" /></div>}
       <h3 className="text-[15px] font-semibold text-fg leading-snug mb-1">{credential.name}</h3>
       <p className="text-xs text-fg-subtle mb-3">{credential.issuer}</p>
       <p className="text-xs text-fg-muted mt-auto">Issued {date}</p>

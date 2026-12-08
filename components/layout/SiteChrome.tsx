@@ -4,21 +4,27 @@ import { usePathname } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-/** Keep the separate links subdomain untouched while sharing the original portfolio navigation. */
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const path = usePathname() || "";
   const [isLinksHostname, setIsLinksHostname] = useState(false);
-  useEffect(() => { setIsLinksHostname(window.location.hostname.toLowerCase() === "links.nebiyumekonnen.com"); }, []);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  useEffect(() => {
+    setIsLinksHostname(window.location.hostname.toLowerCase() === "links.nebiyumekonnen.com");
+    try { if (localStorage.getItem("portfolio-theme") === "light") setTheme("light"); } catch {}
+  }, []);
   if (isLinksHostname || path === "/links" || path.startsWith("/links/")) {
     return <main id="main-content" className="flex-1">{children}</main>;
   }
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try { localStorage.setItem("portfolio-theme", next); } catch {}
+  }
   return (
-    <>
-      <Header />
-      <main id="main-content" className={path === "/" ? "flex-1 mone-home-main" : "flex-1 mone-content"}>
-        {children}
-      </main>
+    <div id="portfolio-shell" className="portfolio-v2 flex min-h-screen flex-1 flex-col" data-theme={theme}>
+      <Header theme={theme} toggleTheme={toggleTheme} />
+      <main id="main-content" className="flex-1 portfolio-content">{children}</main>
       <Footer />
-    </>
+    </div>
   );
 }

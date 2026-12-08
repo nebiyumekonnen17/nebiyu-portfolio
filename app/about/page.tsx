@@ -60,6 +60,13 @@ export default function AboutPage() {
           </div>
         </Reveal>
 
+        <section className="mb-16">
+          <h2 className="mb-5 text-2xl font-bold">Education and training</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <article className="rounded-xl border border-border bg-surface p-5"><h3 className="font-bold">Year Up United</h3><p className="mt-2 text-fg-muted">Software development training, including Java and object-oriented application development.</p></article>
+            <article className="rounded-xl border border-border bg-surface p-5"><h3 className="font-bold">Per Scholas / AWS re/Start</h3><p className="mt-2 text-fg-muted">Completed cloud computing training.</p></article>
+          </div>
+        </section>
         <div>
           <Reveal>
             <h2 className="text-2xl font-bold text-fg mb-2">How I approach building software</h2>

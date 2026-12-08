@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { MoneOriginal } from "@/components/home/MoneOriginal";
+import { PortfolioHome } from "@/components/home/PortfolioHome";
 import { absoluteUrl } from "@/lib/config";
 
 export const metadata: Metadata = { alternates: { canonical: absoluteUrl() } };
-
-export default function Home() {
-  return <MoneOriginal />;
-}
+export default function Home() { return <PortfolioHome />; }

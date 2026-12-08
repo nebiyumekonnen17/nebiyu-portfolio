@@ -28,7 +28,7 @@ export function ProjectHero({ project }: { project: Project }) {
 
         <Reveal className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
           <div>
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex flex-wrap items-center gap-3 mb-4">
               <StatusBadge status={project.status} />
               <span className={`text-xs font-semibold uppercase tracking-wide ${accent.text}`}>
                 {project.category.join(" · ")}
@@ -72,7 +72,7 @@ export function ProjectHero({ project }: { project: Project }) {
                 <p className="flex items-center gap-2 text-sm text-fg-subtle">
                   <ExternalLink size={14} />
                   {project.status === "Built"
-                    ? "Private local application; no public link."
+                    ? "No public application link listed."
                     : `No public link yet. This project is in ${project.status.toLowerCase()}.`}
                 </p>
               )}

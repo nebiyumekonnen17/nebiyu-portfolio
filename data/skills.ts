@@ -6,6 +6,7 @@ const visualTizita = p("degissnap", "Visual Tizita");
 const naep = p("naep", "NAEP");
 const nehas = p("nehas-digital-signage", "Nehas Digital Signage");
 const fsss = p("fsss-limat-pos", "FSSS Limat POS");
+const girar = p("girar-pos", "Girar POS");
 const aradaCart = p("aradacart", "AradaCart");
 
 export const skillCategories: SkillCategory[] = [
@@ -27,6 +28,9 @@ export const skillCategories: SkillCategory[] = [
     title: "Software Engineering",
     description: "Full-stack application development across modern frontends, backend services, developer tooling, and databases.",
     skills: [
+      { name: "Java", usedIn: [girar] },
+      { name: "Object-oriented programming", usedIn: [girar] },
+      { name: "Desktop application development", usedIn: [girar] },
       { name: "React", usedIn: [visualTizita, nehas, fsss] },
       { name: "Vite", usedIn: [visualTizita, nehas, fsss] },
       { name: "TypeScript", usedIn: [naep, nehas] },

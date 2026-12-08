@@ -1,0 +1,35 @@
+name: Portfolio V2 QA
+on:
+  push:
+    branches: ["design/portfolio-professional-refresh"]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: node scripts/test-link-hub-themes.cjs
+      - run: node scripts/test-qr-routing.cjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Browser checks
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
+          for i in {1..45}; do curl -fsS http://127.0.0.1:3000 >/dev/null && break; sleep 2; done
+          node scripts/test-portfolio-v2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-v2-screenshots
+          path: portfolio-qa/
+          if-no-files-found: ignore

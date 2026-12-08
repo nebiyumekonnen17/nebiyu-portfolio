@@ -35,7 +35,7 @@ const filters = [
   },
 ];
 
-const featuredSlugs = ["degissnap", "naep", "nehas-digital-signage"];
+const featuredSlugs = ["degissnap", "girar-pos", "fsss-limat-pos", "naep"];
 
 function projectIsArchitecture(project: Project) {
   return project.status === "Architecture" || project.status === "Concept";
@@ -108,6 +108,7 @@ function FeaturedProjectRow({ project, index }: { project: Project; index: numbe
 export function ProjectFilterGrid({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState(filters[0].label);
   const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("All statuses");
 
   const featured = featuredSlugs
     .map((slug) => projects.find((project) => project.slug === slug))
@@ -118,7 +119,7 @@ export function ProjectFilterGrid({ projects }: { projects: Project[] }) {
     const q = query.trim().toLowerCase();
 
     return projects.filter((project) => {
-      if (!filterFn(project)) return false;
+      if (!filterFn(project) || (status !== "All statuses" && project.status !== status)) return false;
       if (!q) return true;
       return (
         project.name.toLowerCase().includes(q) ||
@@ -127,9 +128,9 @@ export function ProjectFilterGrid({ projects }: { projects: Project[] }) {
         project.technologies.some((technology) => technology.toLowerCase().includes(q))
       );
     });
-  }, [projects, active, query]);
+  }, [projects, active, query, status]);
 
-  const isDefaultView = active === filters[0].label && query.trim() === "";
+  const isDefaultView = active === filters[0].label && query.trim() === "" && status === "All statuses";
   const archiveProjects = isDefaultView
     ? visible.filter((project) => !featuredSlugs.includes(project.slug))
     : visible;
@@ -140,10 +141,9 @@ export function ProjectFilterGrid({ projects }: { projects: Project[] }) {
         <section className="featured-projects" aria-labelledby="featured-projects-title">
           <div className="work-section-heading">
             <p>Featured work</p>
-            <h2 id="featured-projects-title">Three systems. Three different engineering problems.</h2>
+            <h2 id="featured-projects-title">Selected engineering case studies.</h2>
             <span>
-              Production event software, an AI engineering platform, and cloud-based signage —
-              shown as complete product stories instead of squeezed cards.
+              Real product work across cloud systems, Java, business applications and engineering architecture.
             </span>
           </div>
 
@@ -184,6 +184,7 @@ export function ProjectFilterGrid({ projects }: { projects: Project[] }) {
             ))}
           </div>
 
+          <label className="flex items-center gap-2 text-sm text-fg-muted">Status <select className="rounded-lg border border-border-strong bg-surface px-3 py-2 text-fg" value={status} onChange={event => setStatus(event.target.value)}>{["All statuses", ...Array.from(new Set(projects.map(p => p.status)))].map(value => <option key={value}>{value}</option>)}</select></label>
           <label className="work-project-search">
             <span className="sr-only">Search projects</span>
             <Search size={16} />
@@ -216,6 +217,7 @@ export function ProjectFilterGrid({ projects }: { projects: Project[] }) {
               onClick={() => {
                 setActive(filters[0].label);
                 setQuery("");
+                setStatus("All statuses");
               }}
             >
               Clear filters
