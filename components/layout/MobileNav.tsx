@@ -69,7 +69,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
       />
       <div
         ref={panelRef}
-        className="absolute right-0 top-0 h-full w-[86%] max-w-sm bg-surface border-l border-border p-6 flex flex-col animate-[reveal_220ms_ease]"
+        className="absolute right-0 top-0 h-full overflow-y-auto w-[86%] max-w-sm bg-surface border-l border-border p-6 flex flex-col animate-[reveal_220ms_ease]"
       >
         <div className="flex items-center justify-between mb-8">
           <span className="font-semibold text-fg">Menu</span>
@@ -89,6 +89,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={`min-h-[48px] flex items-center rounded-lg px-3 text-lg font-medium transition-colors ${
                   active ? "text-gold bg-surface-elevated" : "text-fg hover:bg-surface-elevated"
                 }`}
@@ -127,6 +128,6 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
         </div>
       </div>
     </div>,
-    document.body
+    document.getElementById("portfolio-shell") ?? document.body
   );
 }

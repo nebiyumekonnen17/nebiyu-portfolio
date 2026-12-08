@@ -1,49 +1,34 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Logo } from "./Logo";
+import { Menu, Sun, Moon, ArrowUpRight } from "lucide-react";
 import { MobileNav } from "./MobileNav";
 import { primaryNav } from "@/data/nav";
 import { siteConfig } from "@/lib/config";
-import { Button } from "@/components/ui/Button";
 
-export function Header() {
+export function Header({ theme, toggleTheme }: { theme: "dark" | "light"; toggleTheme: () => void }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
   return (
-    <header className="portfolio-site-header sticky top-0 z-40 border-b border-border bg-[#080d17] backdrop-blur-sm">
-      <div className="mx-auto flex h-[60px] max-w-[1280px] items-center justify-between gap-6 px-6 min-[900px]:px-12 xl:px-16">
-        <div className="min-[900px]:hidden"><Logo /></div>
-        <nav className="hidden min-[900px]:flex items-center gap-5 xl:gap-6" aria-label="Primary">
-          {primaryNav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}
-              className="whitespace-nowrap text-sm font-semibold text-[#96a3b9] transition-colors hover:text-white focus-visible:text-white">
-              {item.label}
-            </Link>
-          ))}
-          {siteConfig.resumeUrl && (
-            <a href={siteConfig.resumeUrl} target="_blank" rel="noopener noreferrer"
-              className="flex whitespace-nowrap items-center gap-1 text-sm font-semibold text-[#96a3b9] transition-colors hover:text-white">
-              Resume <ArrowUpRight size={14} />
-            </a>
-          )}
-          <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}
-            className="whitespace-nowrap text-sm font-semibold text-[#96a3b9] transition-colors hover:text-white">Contact</Link>
+    <header className="portfolio-site-header sticky top-0 z-40 border-b border-border bg-bg">
+      <div className="mx-auto flex min-h-[68px] max-w-[1280px] items-center justify-between gap-3 px-5 lg:px-10">
+        <Link href="/" aria-label="Nebiyu Mekonnen, home" className="portfolio-mark shrink-0 text-gold">NM<span className="text-fg">.</span></Link>
+        <nav className="hidden min-[900px]:flex items-center gap-4 xl:gap-6" aria-label="Primary">
+          {primaryNav.filter(item => item.href !== "/").map(item => {
+            const active = pathname === item.href || pathname.startsWith(item.href + "/");
+            return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`portfolio-nav-link text-sm font-medium ${active ? "text-gold" : "text-fg-muted"}`}>{item.label}</Link>;
+          })}
+          <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} className={`portfolio-nav-link text-sm font-medium ${pathname === "/contact" ? "text-gold" : "text-fg-muted"}`}>Contact</Link>
         </nav>
         <div className="flex items-center gap-2">
-          <Button href="/contact" size="sm" className="hidden min-[900px]:inline-flex whitespace-nowrap rounded-[14px] bg-[#e3a83b] px-[18px] py-[10px] text-[#141008] hover:bg-[#f0b854]">
-            Let&apos;s Connect <ArrowRight size={15} />
-          </Button>
-          <button onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}
-            aria-controls="mobile-navigation"
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-fg min-[900px]:hidden cursor-pointer hover:bg-surface-elevated">
-            <Menu size={22} />
-          </button>
+          <button type="button" onClick={toggleTheme} className="portfolio-icon-button" aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>{theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}</button>
+          {siteConfig.resumeUrl && <a href={siteConfig.resumeUrl} target="_blank" rel="noopener noreferrer" className="hidden min-[900px]:inline-flex items-center gap-2 rounded-lg border border-border-strong px-4 py-2.5 text-sm font-semibold text-fg hover:border-gold">Résumé <ArrowUpRight size={15} /></a>}
+          <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-navigation" className="portfolio-icon-button min-[900px]:hidden"><Menu size={22} /></button>
         </div>
       </div>
-      <MobileNav open={open} onClose={() => setOpen(false)} />
+      <MobileNav open={open} onClose={close} />
     </header>
   );
 }

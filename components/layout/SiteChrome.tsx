@@ -1,24 +1,51 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-/** Keep the separate links subdomain untouched while sharing the original portfolio navigation. */
+type Theme = "dark" | "light";
+const themeKey = "portfolio-theme";
+const themeEvent = "portfolio-theme-change";
+let currentTheme: Theme = "dark";
+
+function readTheme(): Theme {
+  try { return localStorage.getItem(themeKey) === "light" ? "light" : "dark"; }
+  catch { return currentTheme; }
+}
+function subscribeTheme(notify: () => void) {
+  window.addEventListener("storage", notify);
+  window.addEventListener(themeEvent, notify);
+  return () => {
+    window.removeEventListener("storage", notify);
+    window.removeEventListener(themeEvent, notify);
+  };
+}
+function readHostname() {
+  return window.location.hostname.toLowerCase() === "links.nebiyumekonnen.com";
+}
+function subscribeHostname() { return () => {}; }
+function serverHostname() { return false; }
+function serverTheme(): Theme { return "dark"; }
+
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const path = usePathname() || "";
-  const [isLinksHostname, setIsLinksHostname] = useState(false);
-  useEffect(() => { setIsLinksHostname(window.location.hostname.toLowerCase() === "links.nebiyumekonnen.com"); }, []);
+  const isLinksHostname = useSyncExternalStore(subscribeHostname, readHostname, serverHostname);
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, serverTheme);
   if (isLinksHostname || path === "/links" || path.startsWith("/links/")) {
     return <main id="main-content" className="flex-1">{children}</main>;
   }
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    currentTheme = next;
+    try { localStorage.setItem(themeKey, next); } catch {}
+    window.dispatchEvent(new Event(themeEvent));
+  }
   return (
-    <>
-      <Header />
-      <main id="main-content" className={path === "/" ? "flex-1 mone-home-main" : "flex-1 mone-content"}>
-        {children}
-      </main>
+    <div id="portfolio-shell" className="portfolio-v2 flex min-h-screen flex-1 flex-col" data-theme={theme}>
+      <Header theme={theme} toggleTheme={toggleTheme} />
+      <main id="main-content" className="flex-1 portfolio-content">{children}</main>
       <Footer />
-    </>
+    </div>
   );
 }

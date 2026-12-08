@@ -448,6 +448,388 @@ export const projects: Project[] = [
     evidence: ["Three-role product model", "Telegram Mini App and merchant-dashboard architecture concept", "Commerce workflow definitions", "Concept UI explorations"],
     notes: "Architecture concept only. No implementation repository, live application, payment integration, Telegram integration, or AWS deployment is presented as complete. Gallery images are product-direction concepts, not screenshots of working software.",
   },
+{
+  "slug": "girar-pos",
+  "name": "Girar POS",
+  "tagline": "A customizable Ethiopian restaurant point-of-sale application",
+  "status": "Built",
+  "category": [
+    "POS",
+    "Business Software"
+  ],
+  "summary": "A Java capstone application for customizable restaurant orders, centralized pricing and order management.",
+  "thumbnail": `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets/projects/girar-pos-overview.svg`,
+  "thumbnailAlt": "Girar POS editorial system overview, not an application screenshot",
+  "accent": "amber",
+  "technologies": [
+    "Java",
+    "Object-oriented programming",
+    "Desktop GUI",
+    "Console UI"
+  ],
+  "liveUrl": null,
+  "repositoryUrl": null,
+  "role": "Software development and product engineering",
+  "platformType": "Java console and desktop application",
+  "servesWho": "Users of the intended application",
+  "problem": [
+    "Restaurant orders require consistent prices across platter sizes, toppings and extras."
+  ],
+  "solution": [
+    "A shared pricing model and validated ordering workflows support both console and desktop interfaces."
+  ],
+  "contribution": [
+    {
+      "label": "Implementation",
+      "description": "Designed the ordering domain, implemented pricing rules, console menus and desktop interface."
+    }
+  ],
+  "features": [
+    {
+      "title": "Custom platters",
+      "description": "Size-based pricing and configurable ingredients."
+    },
+    {
+      "title": "Dual interfaces",
+      "description": "Console and desktop ordering workflows."
+    }
+  ],
+  "architectureNote": "A shared pricing model and validated ordering workflows support both console and desktop interfaces.",
+  "challenges": [
+    {
+      "title": "Engineering trade-off",
+      "description": "Keep price calculations consistent across interfaces."
+    }
+  ],
+  "results": [
+    "Completed Capstone 2 with a Leading grade, as reported by the project author."
+  ],
+  "learnings": [
+    "Keep price calculations consistent across interfaces."
+  ],
+  "relatedCredentialNames": [],
+  "evidence": [
+    "Completed Capstone 2 with a Leading grade, as reported by the project author."
+  ],
+  "notes": "Academic capstone. E-commerce functionality is not part of this completed scope."
+},
+{
+  "slug": "fsss-telegram-bot",
+  "name": "FSSS Telegram Bot",
+  "tagline": "Community media and administration workflows",
+  "status": "Active Build",
+  "category": [
+    "Telegram",
+    "Full Stack"
+  ],
+  "summary": "A community-focused platform for structured media cataloging and administration, including a home-server migration.",
+  "thumbnail": `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets/projects/fsss-telegram-bot-overview.svg`,
+  "thumbnailAlt": "FSSS Telegram Bot editorial system overview, not an application screenshot",
+  "accent": "amber",
+  "technologies": [
+    "Node.js",
+    "PostgreSQL",
+    "Telegram"
+  ],
+  "liveUrl": null,
+  "repositoryUrl": null,
+  "role": "Software development and product engineering",
+  "platformType": "Application and supporting system",
+  "servesWho": "Users of the intended application",
+  "problem": [
+    "Historical content and administration need a consistent, maintainable data model."
+  ],
+  "solution": [
+    "A structured database migration, media verification and role-aware administration workflows."
+  ],
+  "contribution": [
+    {
+      "label": "Implementation",
+      "description": "Worked on migration, catalog validation and media playback verification."
+    }
+  ],
+  "features": [
+    {
+      "title": "Media catalog",
+      "description": "Structured records for historical media."
+    },
+    {
+      "title": "Migration verification",
+      "description": "Checks for database and media integrity."
+    }
+  ],
+  "architectureNote": "A structured database migration, media verification and role-aware administration workflows.",
+  "challenges": [
+    {
+      "title": "Engineering trade-off",
+      "description": "Preserve media and data relationships during migration."
+    }
+  ],
+  "results": [
+    "Historical media import and playback verification completed according to project records."
+  ],
+  "learnings": [
+    "Preserve media and data relationships during migration."
+  ],
+  "relatedCredentialNames": [],
+  "evidence": [
+    "Historical media import and playback verification completed according to project records."
+  ],
+  "notes": "Internal project; public deployment and access are not claimed."
+},
+{
+  "slug": "mezmur-music",
+  "name": "Mezmur Music App",
+  "tagline": "A mobile-first community music experience",
+  "status": "Active Build",
+  "category": [
+    "Telegram",
+    "Full Stack"
+  ],
+  "summary": "A community music application designed around a Telegram-first media library and mobile listening.",
+  "thumbnail": `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets/projects/mezmur-music-overview.svg`,
+  "thumbnailAlt": "Mezmur Music App editorial system overview, not an application screenshot",
+  "accent": "amber",
+  "technologies": [
+    "Progressive Web App",
+    "Telegram",
+    "Cloudflare R2"
+  ],
+  "liveUrl": null,
+  "repositoryUrl": null,
+  "role": "Software development and product engineering",
+  "platformType": "Application and supporting system",
+  "servesWho": "Users of the intended application",
+  "problem": [
+    "Community media should be discoverable without requiring repeated downloads."
+  ],
+  "solution": [
+    "A mobile-first listening experience with Telegram-first media delivery and a planned fallback storage strategy."
+  ],
+  "contribution": [
+    {
+      "label": "Implementation",
+      "description": "Designed the media architecture and mobile user experience."
+    }
+  ],
+  "features": [
+    {
+      "title": "Mobile listening",
+      "description": "Responsive library and playback experience."
+    },
+    {
+      "title": "Media strategy",
+      "description": "Telegram-first delivery with fallback storage design."
+    }
+  ],
+  "architectureNote": "A mobile-first listening experience with Telegram-first media delivery and a planned fallback storage strategy.",
+  "challenges": [
+    {
+      "title": "Engineering trade-off",
+      "description": "Balance reliable playback with media access restrictions."
+    }
+  ],
+  "results": [
+    "Prototype and development work in progress."
+  ],
+  "learnings": [
+    "Balance reliable playback with media access restrictions."
+  ],
+  "relatedCredentialNames": [],
+  "evidence": [
+    "Prototype and development work in progress."
+  ],
+  "notes": "Development case study; not presented as a completed public release."
+},
+{
+  "slug": "axeen",
+  "name": "Axeen",
+  "tagline": "A hybrid digital learning platform",
+  "status": "Active Build",
+  "category": [
+    "Full Stack",
+    "AI"
+  ],
+  "summary": "A learning platform combining course material, lessons, quizzes and AI-assisted study workflows.",
+  "thumbnail": `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets/projects/axeen-overview.svg`,
+  "thumbnailAlt": "Axeen editorial system overview, not an application screenshot",
+  "accent": "amber",
+  "technologies": [
+    "Next.js",
+    "React",
+    "TypeScript"
+  ],
+  "liveUrl": null,
+  "repositoryUrl": null,
+  "role": "Software development and product engineering",
+  "platformType": "Application and supporting system",
+  "servesWho": "Users of the intended application",
+  "problem": [
+    "Learners need a structured way to navigate learning resources and practice concepts."
+  ],
+  "solution": [
+    "A unified learning experience organized around course content and assessment."
+  ],
+  "contribution": [
+    {
+      "label": "Implementation",
+      "description": "Worked on platform architecture, student interface and QA."
+    }
+  ],
+  "features": [
+    {
+      "title": "Course content",
+      "description": "Structured textbook and lesson experiences."
+    },
+    {
+      "title": "Study tools",
+      "description": "Quiz and tutor workflows under development."
+    }
+  ],
+  "architectureNote": "A unified learning experience organized around course content and assessment.",
+  "challenges": [
+    {
+      "title": "Engineering trade-off",
+      "description": "Preserve real course content while improving the interface."
+    }
+  ],
+  "results": [
+    "Initial development and QA milestones recorded."
+  ],
+  "learnings": [
+    "Preserve real course content while improving the interface."
+  ],
+  "relatedCredentialNames": [],
+  "evidence": [
+    "Initial development and QA milestones recorded."
+  ],
+  "notes": "Active development; deployment and educational outcomes are not claimed."
+},
+{
+  "slug": "marakiye",
+  "name": "Marakiye",
+  "tagline": "A multi-course study companion",
+  "status": "Built",
+  "category": [
+    "Full Stack"
+  ],
+  "summary": "A study application with chapter-level flashcards, question banks and a planner that combines courses.",
+  "thumbnail": `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets/projects/marakiye-overview.svg`,
+  "thumbnailAlt": "Marakiye editorial system overview, not an application screenshot",
+  "accent": "amber",
+  "technologies": [
+    "Progressive Web App",
+    "Study planning"
+  ],
+  "liveUrl": null,
+  "repositoryUrl": null,
+  "role": "Software development and product engineering",
+  "platformType": "Application and supporting system",
+  "servesWho": "Users of the intended application",
+  "problem": [
+    "Students need to balance several courses and prioritize material before exams."
+  ],
+  "solution": [
+    "Chapter-based practice and a planner designed to distribute study across courses."
+  ],
+  "contribution": [
+    {
+      "label": "Implementation",
+      "description": "Developed study workflows and the multi-course planning experience."
+    }
+  ],
+  "features": [
+    {
+      "title": "Practice",
+      "description": "Flashcards and question banks by chapter."
+    },
+    {
+      "title": "Study planner",
+      "description": "Course and chapter-based planning."
+    }
+  ],
+  "architectureNote": "Chapter-based practice and a planner designed to distribute study across courses.",
+  "challenges": [
+    {
+      "title": "Engineering trade-off",
+      "description": "Distribute study across courses instead of completing them sequentially."
+    }
+  ],
+  "results": [
+    "Multi-course study workflows developed and tested according to project records."
+  ],
+  "learnings": [
+    "Distribute study across courses instead of completing them sequentially."
+  ],
+  "relatedCredentialNames": [],
+  "evidence": [
+    "Multi-course study workflows developed and tested according to project records."
+  ],
+  "notes": "No public link listed until the current deployment is verified."
+},
+{
+  "slug": "uniguzo",
+  "name": "UniGuzo",
+  "tagline": "A local-first university study companion",
+  "status": "Active Build",
+  "category": [
+    "Full Stack"
+  ],
+  "summary": "A university study companion with course resources, exam practice and offline-first access.",
+  "thumbnail": `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets/projects/uniguzo-overview.svg`,
+  "thumbnailAlt": "UniGuzo editorial system overview, not an application screenshot",
+  "accent": "amber",
+  "technologies": [
+    "PostgreSQL",
+    "Node.js",
+    "Offline synchronization"
+  ],
+  "liveUrl": null,
+  "repositoryUrl": null,
+  "role": "Software development and product engineering",
+  "platformType": "Application and supporting system",
+  "servesWho": "Users of the intended application",
+  "problem": [
+    "Students need course materials available even when connectivity is limited."
+  ],
+  "solution": [
+    "A local-first architecture with a home-server backend and synchronization design."
+  ],
+  "contribution": [
+    {
+      "label": "Implementation",
+      "description": "Worked on course resource organization, offline access and server architecture."
+    }
+  ],
+  "features": [
+    {
+      "title": "Course resources",
+      "description": "Organized learning materials."
+    },
+    {
+      "title": "Offline-first design",
+      "description": "Local access and synchronization workflows."
+    }
+  ],
+  "architectureNote": "A local-first architecture with a home-server backend and synchronization design.",
+  "challenges": [
+    {
+      "title": "Engineering trade-off",
+      "description": "Maintain consistent learning content across connected and offline sessions."
+    }
+  ],
+  "results": [
+    "Development and mobile-layout verification milestones recorded."
+  ],
+  "learnings": [
+    "Maintain consistent learning content across connected and offline sessions."
+  ],
+  "relatedCredentialNames": [],
+  "evidence": [
+    "Development and mobile-layout verification milestones recorded."
+  ],
+  "notes": "Active development; no public deployment claimed."
+}
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {

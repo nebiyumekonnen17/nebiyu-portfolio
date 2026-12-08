@@ -1,7 +1,7 @@
-.work-page{--work-accent:#e7ad3d;background:#090e16;color:var(--color-fg)}
+.work-page{--work-accent:#e7ad3d;background:var(--color-bg);color:var(--color-fg)}
 .work-page-header{padding:54px 0 42px;border-bottom:1px solid var(--color-border)}
 .work-page-header-inner{display:flex;align-items:end;justify-content:space-between;gap:48px}
-.work-page-header h1{margin:0;color:var(--color-fg);font-size:clamp(2.6rem,4.6vw,4.4rem);line-height:.95;letter-spacing:-.05em}
+.work-page-header h1{margin:0;color:var(--color-fg);font-size:clamp(2.6rem,4.6vw,4.4rem);line-height:1.1;letter-spacing:-.05em}
 .work-page-header p{max-width:610px;margin:0;color:var(--color-fg-muted);font-size:1rem;line-height:1.65}
 .work-page-content{padding:54px 0 118px}
 .work-section-heading{max-width:900px;margin-bottom:42px}
@@ -22,11 +22,11 @@
 .featured-project-visual.preserve-artwork .featured-project-image{padding:10px}
 .featured-project-copy{max-width:470px}
 .featured-project-number{margin:0 0 18px;color:var(--work-accent);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-.featured-project-copy h2{margin:0;color:var(--color-fg);font-size:clamp(2.5rem,4.6vw,5rem);line-height:.94;letter-spacing:-.055em}
-.featured-project-tagline{margin:20px 0 0;color:#edf2f8;font-size:1.1rem;font-weight:600;line-height:1.5}
+.featured-project-copy h2{margin:0;color:var(--color-fg);font-size:clamp(2.5rem,4.6vw,5rem);line-height:1.15;letter-spacing:-.055em}
+.featured-project-tagline{margin:20px 0 0;color:var(--color-fg);font-size:1.1rem;font-weight:600;line-height:1.5}
 .featured-project-summary{margin:16px 0 0;color:var(--color-fg-muted);font-size:.98rem;line-height:1.75}
 .featured-project-proof{display:grid;gap:10px;margin:28px 0 0;padding:0;list-style:none}
-.featured-project-proof li{position:relative;padding-left:18px;color:#c8d3df;font-size:.86rem;line-height:1.5}
+.featured-project-proof li{position:relative;padding-left:18px;color:var(--color-fg-muted);font-size:.86rem;line-height:1.5}
 .featured-project-proof li:before{content:"";position:absolute;top:.6em;left:0;width:6px;height:6px;border-radius:50%;background:var(--work-accent);box-shadow:0 0 0 4px #e7ad3d12}
 .featured-project-actions{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:32px}
 .featured-project-actions a{display:inline-flex;align-items:center;gap:7px;color:var(--work-accent);font-size:.86rem;font-weight:800;text-decoration:none}
